@@ -50,17 +50,20 @@ module is shared, so a change made for one province silently moves another —
 that has happened repeatedly. If a gate number moves, it is a regression
 until proven otherwise, and the proof belongs in the commit message.
 
-### 4. The caches live in machine memory. Warm after every deploy.
+### 4. The caches live in memory, so the first click after a cold start is slow.
 
 ```bash
-fly deploy --remote-only --ha=false
-deploy/warm.sh          # NOT optional
+deploy/vercel/build.sh /tmp/ecarbon-vercel
+cd /tmp/ecarbon-vercel && vercel deploy --prod --yes
 ```
 
-Takeoffs are prebuilt into the image, but the massing, the traces, the sheet
-renders and the open decisions are built on first request and cached in RAM.
-A deploy throws all of that away. Skip the warm and the demo's key press —
-clicking a sheet tag — takes 16 seconds instead of 0.2.
+Since December 2026 the live site runs on Vercel's free Hobby plan (see
+`deploy/vercel/`). Takeoffs are prebuilt into the deployment, but the
+massing, the traces, the sheet renders and the open decisions are built on
+first request and cached in the function's memory, which a cold start throws
+away. Uploads over 4.5 MB do not fit Vercel's request limit. During the
+challenge it ran on Fly.io (`fly.toml`, `deploy/warm.sh`), where warming
+after every deploy was mandatory.
 
 ### 5. Look at the interface before believing a change worked
 
@@ -90,7 +93,7 @@ be reviewed: `?trace=<line id>`, `?upload=1`, `?view=carbon`, `?turn=<deg>`,
 
 ## Where it stands
 
-**Live, open, no credentials:** https://ecarbon.fly.dev
+**Live, open, no credentials:** https://ecarbon.vercel.app
 
 Submission 1 is due **Thu 29 Oct, 11:59 PM MT** and is judged on the build
 only — implementation and business plans are scored at Submission 2 on 26
@@ -170,15 +173,14 @@ not retried.
 ## Operational facts
 
 ```
-app          ecarbon          region sjc        performance-2x, 4 GB
-image        node build -> python:3.13-slim, pymupdf + numpy only
+host         Vercel Hobby (free)  project ecarbon   one Python function, 2 GB / 1 vCPU
+entrypoint   deploy/vercel/main.py  (FastAPI app; factor DB built in /tmp)
 data         deploy/stage_data.py  -> deploy/data/   (gitignored)
 prebuild     deploy/prebuild.py    -> deploy/data/_prebuilt/*.json
 ```
 
-- `performance-2x` costs roughly $40/month pro-rated. It was chosen because
-  parsing is pure CPU and shared cores made an upload take 137 s instead of
-  20. One line in `fly.toml` drops it back after Demo Day.
+- The Fly.io app (`performance-2x`, about $40/month) was destroyed after the
+  challenge. `fly.toml` and the `Dockerfile` still work on any Docker host.
 - `ifcopenshell` and `pandas` are deliberately **absent from the image**. They
   belong to `ecarbon/bench/` and `scripts/`, which score the pipeline against
   the IFC models and never run in the service.

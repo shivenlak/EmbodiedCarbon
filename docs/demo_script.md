@@ -23,7 +23,7 @@ takeoff tool that is the addressable data and the export, not a database
 screen.
 
 **Say the figures the live site shows.** Open
-https://ecarbon.fly.dev/?plan=AB_Fourplex_01 before the take and read the
+https://ecarbon.vercel.app/?plan=AB_Fourplex_01 before the take and read the
 headline. The partition fix of 28 October changes five numbers in this script
 and nothing else; the beats below quote the corrected column.
 
@@ -75,7 +75,7 @@ Deep links, so no take depends on finding a row:
 > manual takeoff, handed to an LCA consultant, and a report weeks later. This
 > takes the PDF."
 
-Open https://ecarbon.fly.dev. No sign-in — the link just works.
+Open https://ecarbon.vercel.app. No sign-in — the link just works.
 
 Keep this short. The organisers asked for quantity extraction first, and it is
 the heaviest criterion on the sheet.

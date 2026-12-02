@@ -7,7 +7,7 @@ Built for the Edmonton Unlimited **Built World Tech — Venture Pilots 2026**
 challenge *"Automated Embodied Carbon Accounting for Residential Builders"*
 (sponsor: Landmark Homes).
 
-**Live: https://ecarbon.fly.dev**: press *Continue as a guest*. No account needed; each visitor gets a private workspace.
+**Live: https://ecarbon.vercel.app**: press *Continue as a guest*. No account needed; each visitor gets a private workspace.
 
 ![How ecarbon works](docs/flowchart.png)
 

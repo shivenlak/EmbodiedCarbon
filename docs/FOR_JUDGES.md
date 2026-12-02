@@ -1,6 +1,6 @@
 # For judges
 
-**Live:** https://ecarbon.fly.dev. **Press *Continue as a guest*; no account needed.** Open the
+**Live:** https://ecarbon.vercel.app. **Press *Continue as a guest*; no account needed.** Open the
 link and it works.
 
 > **Corrections since Submission 1, each published with its arithmetic.**
@@ -77,7 +77,7 @@ without taking our word for any of it. No credentials:
 
 | | |
 |---|---|
-| Interactive API docs | https://ecarbon.fly.dev/docs |
+| Interactive API docs | https://ecarbon.vercel.app/docs |
 | Bill of quantities | `GET /projects/{id}/takeoff` |
 | Carbon result | `GET /projects/{id}/carbon` |
 | Where a line came from | `GET /projects/{id}/trace/{line_id}` |
@@ -88,8 +88,8 @@ without taking our word for any of it. No credentials:
 | Upload a plan set | `POST /projects/upload` (multipart) |
 
 ```bash
-curl https://ecarbon.fly.dev/projects
-curl -F "file=@plans.pdf" https://ecarbon.fly.dev/projects/upload
+curl https://ecarbon.vercel.app/projects
+curl -F "file=@plans.pdf" https://ecarbon.vercel.app/projects/upload
 ```
 
 The **Download takeoff** button gives the same bill as CSV, every line with
