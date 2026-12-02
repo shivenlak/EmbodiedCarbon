@@ -28,16 +28,16 @@ Quantity extraction is 30% on its own, so spend the most time there.
 
 ## Before you walk in (T−60 min)
 
-1. **Open https://ecarbon.fly.dev/?plan=AB_Fourplex_01**, press **Continue as
+1. **Open https://ecarbon.vercel.app/?plan=AB_Fourplex_01**, press **Continue as
    a guest** (or sign in), and check the headline reads **43,075**.
 2. **Warm it.** Run `deploy/warm.sh`. Without the warm, the first sheet-tag
    press takes about 16 s instead of 0.2 s. Then press one sheet tag yourself
    to confirm it's fast.
 3. **Open these tabs, in this order:**
-   - `https://ecarbon.fly.dev/?plan=AB_Fourplex_01` (the showcase)
-   - `https://ecarbon.fly.dev/?plan=AB_Fourplex_01#quantities`
-   - `https://ecarbon.fly.dev/?plan=AB_Fourplex_01&trace=ln-interior-partition-p1-l0` (backup for the money shot)
-   - `https://ecarbon.fly.dev/?plan=AB_Fourplex_01#options`
+   - `https://ecarbon.vercel.app/?plan=AB_Fourplex_01` (the showcase)
+   - `https://ecarbon.vercel.app/?plan=AB_Fourplex_01#quantities`
+   - `https://ecarbon.vercel.app/?plan=AB_Fourplex_01&trace=ln-interior-partition-p1-l0` (backup for the money shot)
+   - `https://ecarbon.vercel.app/?plan=AB_Fourplex_01#options`
 4. **Put an upload file on the desktop:** `AB_Rowhouse_02_Drawings.pdf` from
    `~/ec-data/cmhc/AB_Rowhouse_02_Technical_Design_Package/`. It's a set the
    app does not bundle.

@@ -7,7 +7,7 @@ Landmark Homes.
 **Read [docs/HANDOFF.md](docs/HANDOFF.md) before changing anything.** It
 carries the context that is not recoverable from the code.
 
-State: **747 tests (202 need the full catalogue), ruff clean**, deployed at https://ecarbon.fly.dev
+State: **747 tests (202 need the full catalogue), ruff clean**, deployed at https://ecarbon.vercel.app
 (press *Continue as a guest*; each visitor gets a private workspace, and the API is open without a token).
 
 ---
@@ -94,13 +94,17 @@ Deep links exist so dialogs can be reviewed at all: `?plan=`, `?trace=`,
 .venv/bin/python scripts/run_pipeline.py   # all 53 sets
 .venv/bin/python scripts/audit_discards.py # what each stage throws away
 
-fly deploy --remote-only --ha=false
-deploy/warm.sh                             # NOT optional after a deploy
+deploy/vercel/build.sh /tmp/ecarbon-vercel  # code + built UI + staged plan sets
+cd /tmp/ecarbon-vercel && vercel deploy --prod --yes
 ```
 
-Caches live in machine memory. Takeoffs are prebuilt into the image, but
-massing, traces, sheet renders and open decisions build on first request.
-Skip the warm and clicking a sheet tag takes 16 s instead of 0.2.
+Hosted on Vercel's free Hobby plan (FastAPI as one Python function, 2 GB,
+300 s). Takeoffs are prebuilt into the deployment; massing, traces and sheet
+renders build on first request and live in function memory, so a cold
+instance is slower on its first click. Request bodies cap at 4.5 MB, so most
+plan-set uploads will not fit; the three bundled sets always work. The old
+Fly.io setup (`fly.toml`, `Dockerfile`, `deploy/warm.sh`) is kept for any
+Docker host but is no longer deployed.
 
 ## What this project is for
 

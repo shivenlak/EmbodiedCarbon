@@ -57,7 +57,7 @@ below for the snippet). Run long jobs under `caffeinate -dimsu`.
 | | |
 |---|---|
 | Tests | 719 passing, ruff clean |
-| Live | https://ecarbon.fly.dev (`judge` / password in `/tmp/ecarbon_pw.txt`) |
+| Live | https://ecarbon.vercel.app |
 | Cold build, shared core | 23 s typical, 177 s for QC_Sixplex |
 | Warm response | 0.5 s |
 | Bundle | ~260 kB |
